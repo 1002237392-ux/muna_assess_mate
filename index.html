@@ -1,0 +1,423 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#fdf0f6,#fef7fb,#f8f0ff);min-height:100vh;color:#3a2a3a;direction:rtl}
+.hdr{background:linear-gradient(135deg,#e8638c,#c94f7a,#b8407a);padding:30px 28px 32px;text-align:center;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-50px;left:-50px;width:160px;height:160px;background:rgba(255,255,255,.07);border-radius:50%}
+.hdr::after{content:'';position:absolute;bottom:-60px;right:-30px;width:200px;height:200px;background:rgba(255,255,255,.05);border-radius:50%}
+.logo-circle{width:100px;height:100px;border-radius:50%;background:white;padding:8px;box-shadow:0 6px 28px rgba(0,0,0,.22);object-fit:contain;display:block;margin:0 auto 14px;border:3px solid rgba(255,255,255,.6)}
+.htitle{font-family:'Cairo',sans-serif;font-size:32px;font-weight:800;color:white;text-shadow:0 2px 12px rgba(0,0,0,.18);line-height:1.25;letter-spacing:.5px}
+.hsub{font-size:17px;color:rgba(255,255,255,.9);margin-top:8px;letter-spacing:.5px;font-weight:400}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.38);border-radius:30px;padding:9px 24px;margin-top:14px;font-size:16px;color:white}
+.badge strong{font-weight:700}
+.dot{width:7px;height:7px;background:#ffd6e8;border-radius:50%}
+.wcard{margin:22px auto 0;max-width:680px;background:white;border-radius:20px;padding:22px 28px;box-shadow:0 4px 24px rgba(200,80,120,.10);border:1px solid #f8d6e8;text-align:center}
+.wmsg{font-size:18px;color:#7a3a5a;line-height:2;font-weight:400}
+.wmsg span{color:#c94f7a;font-weight:700}
+.mform{max-width:680px;margin:0 auto;padding:0 14px 30px}
+.sc{background:white;border-radius:18px;padding:22px 26px;margin-bottom:15px;box-shadow:0 2px 16px rgba(200,80,120,.07);border:1px solid #f5d8e8}
+.slbl{font-size:14.5px;color:#b06080;font-weight:600;letter-spacing:.4px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.slbl::before{content:'';display:inline-block;width:4px;height:17px;background:linear-gradient(180deg,#e8638c,#c94f7a);border-radius:2px}
+input[type=text],textarea{width:100%;padding:13px 17px;border:1.5px solid #f0d0e0;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:16px;color:#3a2a3a;background:#fdf7fb;outline:none;transition:border-color .2s,box-shadow .2s;direction:rtl}
+input[type=text]:focus,textarea:focus{border-color:#e8638c;box-shadow:0 0 0 3px rgba(232,99,140,.12);background:white}
+textarea{resize:vertical;min-height:85px}
+.bgrp{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.bc{padding:9px 17px;border:1.5px solid #f0c0d8;border-radius:24px;background:#fdf0f7;color:#b06080;font-family:'Tajawal',sans-serif;font-size:14px;cursor:pointer;transition:all .18s}
+.bc:hover{background:#fce0ee;border-color:#e8638c;color:#c94f7a}
+.bc.sel{background:linear-gradient(135deg,#e8638c,#c94f7a);border-color:#c94f7a;color:white;font-weight:600;box-shadow:0 2px 10px rgba(200,80,120,.25)}
+.bc.msel{background:linear-gradient(135deg,#e8638c,#c94f7a);border-color:#c94f7a;color:white;font-weight:600;box-shadow:0 2px 10px rgba(200,80,120,.2)}
+.grade-row{display:flex;gap:12px;margin-top:5px}
+.gbig{flex:1;padding:18px 10px;border:1.5px solid #f0c0d8;border-radius:15px;background:#fdf0f7;color:#b06080;font-family:'Cairo',sans-serif;font-size:20px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center}
+.gbig:hover{background:#fce0ee;border-color:#e8638c}
+.gbig.sel{background:linear-gradient(135deg,#e8638c,#c94f7a);border-color:#c94f7a;color:white;box-shadow:0 3px 16px rgba(200,80,120,.30)}
+.gbig small{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:3px}
+.gen-btn{width:100%;padding:17px;background:linear-gradient(135deg,#e8638c,#c94f7a);color:white;border:none;border-radius:15px;font-family:'Cairo',sans-serif;font-size:19px;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:all .2s;box-shadow:0 4px 20px rgba(200,80,120,.32);margin-top:6px}
+.gen-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,80,120,.40)}
+.gen-btn:active{transform:translateY(0)}
+.rbox{display:none;background:white;border-radius:18px;padding:24px 26px;margin-bottom:15px;box-shadow:0 4px 24px rgba(200,80,120,.10);border:1.5px solid #e8b0d0}
+.rbox.show{display:block}
+.rtitle{font-family:'Cairo',sans-serif;font-size:17px;font-weight:700;color:#c94f7a;margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.ptxt{font-size:14px;line-height:2;color:#3a2a3a;background:#fdf7fb;border-radius:12px;padding:18px;border:1px solid #f0d0e0;white-space:pre-wrap;direction:rtl;text-align:right}
+.arow{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.cbtn{display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#e8638c,#c94f7a);color:white;border:none;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s;box-shadow:0 3px 12px rgba(200,80,120,.26)}
+.cbtn:hover{transform:translateY(-1px)}
+.dlbtn{display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#d4537e,#993556);color:white;border:none;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s;box-shadow:0 3px 12px rgba(153,53,86,.26)}
+.dlbtn:hover{transform:translateY(-1px)}
+.shrbtn{display:flex;align-items:center;gap:6px;padding:10px 20px;background:linear-gradient(135deg,#b8407a,#7a2550);color:white;border:none;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .18s;box-shadow:0 3px 12px rgba(120,37,80,.22)}
+.shrbtn:hover{transform:translateY(-1px)}
+.sbtn{display:flex;align-items:center;gap:6px;padding:10px 18px;background:white;color:#c94f7a;border:1.5px solid #f0c0d8;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;transition:all .18s;text-decoration:none}
+.sbtn:hover{background:#fce8f2;border-color:#e8638c}
+.slbl2{font-size:13.5px;color:#b06080;margin-top:16px;margin-bottom:8px;font-weight:600}
+.srow{display:flex;flex-wrap:wrap;gap:9px}
+.lang-toggle{display:flex;gap:9px;margin-top:8px}
+.lt{flex:1;padding:10px;border:1.5px solid #f0c0d8;border-radius:12px;background:#fdf0f7;color:#b06080;font-family:'Tajawal',sans-serif;font-size:14px;cursor:pointer;transition:all .18s;text-align:center}
+.lt.sel{background:linear-gradient(135deg,#e8638c,#c94f7a);border-color:#c94f7a;color:white;font-weight:600}
+.tname-g{display:none;font-size:14.5px;color:#c94f7a;font-weight:600;margin-top:8px}
+.tname-g.show{display:block}
+.hint{font-size:12px;color:#c994b0;margin-top:5px}
+.share-box{background:#fff5f9;border:1.5px dashed #e8638c;border-radius:14px;padding:18px 20px;margin-top:14px}
+.share-title{font-size:15px;font-weight:700;color:#c94f7a;margin-bottom:10px}
+.share-link-row{display:flex;gap:8px;align-items:center}
+.share-link-inp{flex:1;padding:10px 14px;border:1.5px solid #f0c0d8;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:12px;color:#7a3a5a;background:white;direction:ltr;text-align:left;outline:none}
+.copy-link-btn{padding:10px 16px;background:linear-gradient(135deg,#e8638c,#c94f7a);color:white;border:none;border-radius:10px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.share-platforms{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.spbtn{display:flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid #f0c0d8;border-radius:10px;background:white;color:#993556;font-family:'Tajawal',sans-serif;font-size:13px;cursor:pointer;transition:all .18s;text-decoration:none}
+.spbtn:hover{background:#fce8f2;border-color:#e8638c}
+.qr-area{margin-top:12px;text-align:center;padding:12px;background:white;border-radius:10px;border:1px solid #f0d0e0}
+.qr-note{font-size:12px;color:#b06080;margin-top:6px}
+.toast-wrap{position:absolute;bottom:18px;left:50%;transform:translateX(-50%) translateY(70px);transition:transform .3s;z-index:99}
+.toast-wrap.show{transform:translateX(-50%) translateY(0)}
+.toast{background:#c94f7a;color:white;padding:11px 26px;border-radius:28px;font-size:14px;font-family:'Tajawal',sans-serif;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+</style>
+
+<div style="position:relative">
+
+<div class="hdr">
+  <img class="logo-circle"
+       src="https://i.postimg.cc/26jnR4Q1/sml-byt-hspr.png"
+       alt="شعار المدرسة"
+       onload="this.style.display='block'"
+       onerror="this.outerHTML='<div style=\'width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;\'>🏫</div>'">
+  <div class="htitle">منصة التقييم البديل</div>
+  <div class="hsub">بناء مهام تقييم إبداعية وهادفة</div>
+  <div class="badge"><div class="dot"></div><span>بإشراف مركزة التقييم: <strong>منى مصطفى</strong></span><div class="dot"></div></div>
+</div>
+
+<div class="wcard">
+  <div class="wmsg">أهلًا وسهلًا، <span id="wname">معلمنا العزيز</span> 💗<br>يسعدنا في مركزة التقييم أن نكون إلى جانبك دائمًا،<br>دعنا نبني معًا مهمة تقييم بديل رائعة لطلابك!</div>
+</div>
+
+<div class="mform">
+
+<div class="sc">
+  <div class="slbl">اسم المعلم / المعلمة</div>
+  <input type="text" id="tname" placeholder="اكتب اسمك هنا..." oninput="updateW()">
+  <div class="tname-g" id="tgreet"></div>
+</div>
+
+<div class="sc">
+  <div class="slbl">الصف الدراسي</div>
+  <div class="grade-row">
+    <button class="gbig" onclick="selGrade(this,'سابع')">سابع<small>ז</small></button>
+    <button class="gbig" onclick="selGrade(this,'ثامن')">ثامن<small>ח</small></button>
+    <button class="gbig" onclick="selGrade(this,'تاسع')">تاسع<small>ט</small></button>
+  </div>
+</div>
+
+<div class="sc">
+  <div class="slbl">المادة الدراسية</div>
+  <div class="bgrp">
+    <button class="bc subj-btn" onclick="selOne(this,'subj','اللغة العربية')">🌙 عربية</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','اللغة العبرية')">✡ עברית</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','اللغة الإنجليزية')">🔤 English</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','الرياضيات')">📐 رياضيات</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','الفيزياء')">⚡ فيزياء</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','الكيمياء')">🧪 كيمياء</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','البيولوجيا')">🌿 بيولوجيا</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','التاريخ')">📜 تاريخ</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','المدنيات')">🏛 مدنيات</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','الجغرافيا')">🗺 جغرافيا</button>
+    <button class="bc subj-btn" onclick="selOne(this,'subj','التربية الدينية')">☪ الدين</button>
+  </div>
+</div>
+
+<div class="sc">
+  <div class="slbl">الموضوع التعليمي للمهمة</div>
+  <input type="text" id="topic" placeholder="مثال: الضرب الطويل، الثورة الفرنسية، التمثيل الضوئي...">
+</div>
+
+<div class="sc">
+  <div class="slbl">مستوى التفكير — يمكن اختيار أكثر من مستوى</div>
+  <div class="hint">اضغط على مستوى واحد أو أكثر</div>
+  <div class="bgrp" style="margin-top:9px">
+    <button class="bc" onclick="togLevel(this,'التذكر والمعرفة')">🧠 تذكر</button>
+    <button class="bc" onclick="togLevel(this,'الفهم والاستيعاب')">💡 فهم</button>
+    <button class="bc" onclick="togLevel(this,'التطبيق')">🔧 تطبيق</button>
+    <button class="bc" onclick="togLevel(this,'التحليل')">🔍 تحليل</button>
+    <button class="bc" onclick="togLevel(this,'التقييم والحكم')">⚖ تقييم</button>
+    <button class="bc" onclick="togLevel(this,'الإبداع والتركيب')">🎨 إبداع</button>
+  </div>
+</div>
+
+<div class="sc">
+  <div class="slbl">نوع التقييم البديل</div>
+  <div class="bgrp">
+    <button class="bc typ-btn" onclick="selOne(this,'typ','ورقة عمل إبداعية')">📄 ورقة عمل</button>
+    <button class="bc typ-btn" onclick="selOne(this,'typ','بناء مجسم أو نموذج')">🧱 بناء مجسم</button>
+    <button class="bc typ-btn" onclick="selOne(this,'typ','تقديم وعرض شفوي')">🎤 تقديم وعرض</button>
+    <button class="bc typ-btn" onclick="selOne(this,'typ','تجربة علمية')">🔬 تجربة علمية</button>
+    <button class="bc typ-btn" onclick="selOne(this,'typ','بحث واستقصاء')">📚 بحث</button>
+    <button class="bc typ-btn" onclick="selOne(this,'typ','عارضة ومعرض')">🖼 عارضة</button>
+  </div>
+</div>
+
+<div class="sc">
+  <div class="slbl">لغة البرومبت</div>
+  <div class="lang-toggle">
+    <button class="lt sel" id="langAr" onclick="selLang('ar')">🌙 عربي</button>
+    <button class="lt" id="langEn" onclick="selLang('en')">🔤 English (أفضل لـ v0 / Bolt)</button>
+  </div>
+</div>
+
+<div class="sc">
+  <div class="slbl">ملاحظات إضافية (اختياري)</div>
+  <textarea id="notes" placeholder="أي تفاصيل خاصة، احتياجات الطلاب، متطلبات محددة..."></textarea>
+</div>
+
+<button class="gen-btn" onclick="genPrompt()">✨ ابنِ البرومبت الذكي لي</button>
+
+<div class="rbox" id="rbox">
+  <div class="rtitle">⭐ البرومبت الذكي الجاهز</div>
+  <div class="ptxt" id="ptxt"></div>
+  <div class="arow">
+    <button class="cbtn" onclick="copyP()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      نسخ الأمر الذكي
+    </button>
+    <button class="dlbtn" onclick="dlStudentFile()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      تحميل ملف الطالب
+    </button>
+    <button class="shrbtn" onclick="showShare()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      مشاركة مع الطلاب
+    </button>
+  </div>
+
+  <div class="share-box" id="shareBox" style="display:none">
+    <div class="share-title">🔗 مشاركة المهمة مع الطلاب</div>
+    <div class="share-link-row">
+      <input class="share-link-inp" id="shareLinkInp" readonly placeholder="سيظهر الرابط هنا...">
+      <button class="copy-link-btn" onclick="copyLink()">نسخ الرابط</button>
+    </div>
+    <div class="qr-area">
+      <div id="qrHolder"></div>
+      <div class="qr-note">امسح الـ QR من الهاتف لفتح المهمة مباشرة</div>
+    </div>
+    <div class="share-platforms">
+      <a class="spbtn" id="waLink" href="#" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        واتساب
+      </a>
+      <a class="spbtn" id="emailLink" href="#" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c94f7a" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+        إيميل
+      </a>
+      <a class="spbtn" id="teleLink" href="#" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.829.941z"/></svg>
+        تيليغرام
+      </a>
+      <button class="spbtn" onclick="nativShare()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c94f7a" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        مشاركة أخرى
+      </button>
+    </div>
+  </div>
+
+  <div class="slbl2">📍 انقل البرومبت مباشرة إلى:</div>
+  <div class="srow">
+    <a class="sbtn" href="https://claude.ai" target="_blank"><span style="font-size:15px">🤖</span> Claude AI</a>
+    <a class="sbtn" href="https://chat.openai.com" target="_blank"><span style="font-size:15px">💬</span> ChatGPT</a>
+    <a class="sbtn" href="https://gemini.google.com" target="_blank"><span style="font-size:15px">✨</span> Gemini</a>
+    <a class="sbtn" href="https://copilot.microsoft.com" target="_blank"><span style="font-size:15px">🔷</span> Copilot</a>
+    <a class="sbtn" href="https://v0.dev" target="_blank"><span style="font-size:15px">⚡</span> v0.dev</a>
+    <a class="sbtn" href="https://bolt.new" target="_blank"><span style="font-size:15px">🔩</span> Bolt.new</a>
+  </div>
+</div>
+
+</div>
+<div class="toast-wrap" id="tw"><div class="toast" id="toastMsg">تم النسخ بنجاح ✓</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var LOGO_URL='https://i.postimg.cc/26jnR4Q1/sml-byt-hspr.png';
+var grade='',subj='',typ='',lang='ar',levels=[],lastPrompt='',lastData={},qrDone=false;
+
+function updateW(){
+  var n=document.getElementById('tname').value.trim();
+  document.getElementById('wname').textContent=n||'معلمنا العزيز';
+  var g=document.getElementById('tgreet');
+  if(n){g.textContent='😊 أهلًا '+n+'، سعيدون بوجودك معنا!';g.classList.add('show');}
+  else g.classList.remove('show');
+}
+function selGrade(b,v){document.querySelectorAll('.gbig').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');grade=v;}
+function selOne(b,grp,v){
+  if(grp==='subj'){document.querySelectorAll('.subj-btn').forEach(x=>x.classList.remove('sel'));subj=v;}
+  if(grp==='typ'){document.querySelectorAll('.typ-btn').forEach(x=>x.classList.remove('sel'));typ=v;}
+  b.classList.add('sel');
+}
+function togLevel(b,v){
+  var i=levels.indexOf(v);
+  if(i>-1){levels.splice(i,1);b.classList.remove('msel');}
+  else{levels.push(v);b.classList.add('msel');}
+}
+function selLang(l){
+  lang=l;
+  document.getElementById('langAr').classList.toggle('sel',l==='ar');
+  document.getElementById('langEn').classList.toggle('sel',l==='en');
+}
+
+function genPrompt(){
+  var name=document.getElementById('tname').value.trim()||'المعلم';
+  var topic=document.getElementById('topic').value.trim();
+  var notes=document.getElementById('notes').value.trim();
+  if(!grade||!subj||!topic||!typ){alert('يرجى تحديد: الصف، المادة، الموضوع، ونوع التقييم');return;}
+  var lvlStr=levels.length?levels.join(' + '):'مستويات متعددة';
+  var notesLine=notes?'\n- ملاحظات خاصة: '+notes:'';
+  var p='';
+  if(lang==='ar'){
+    p='أنت خبير في تصميم مهام التقييم البديل للمرحلة الإعدادية.\nاكتب لي كود برمجي (HTML/CSS/JavaScript) كامل وجاهز لمهمة تقييم بديل.\n\n📋 تفاصيل المهمة:\n- المعلم/ة: '+name+'\n- الصف: '+grade+'\n- المادة: '+subj+'\n- الموضوع التعليمي: '+topic+'\n- نوع التقييم: '+typ+'\n- مستويات التفكير (بلوم): '+lvlStr+notesLine+'\n\n🎯 يجب أن يشمل الكود:\n1. صفحة HTML كاملة وجميلة تناسب طلاب المرحلة الإعدادية\n2. أضف شعار المدرسة في رأس الصفحة باستخدام هذا الرابط: '+LOGO_URL+'\n3. شرح واضح للمهمة وتعليماتها التفصيلية\n4. جدول Rubric للتقييم مع معايير ودرجات واضحة\n5. أنشطة متدرجة تُنمّي مهارات التفكير المطلوبة\n6. قسم تأمل ذاتي في نهاية المهمة\n7. عنصر إبداعي تفاعلي يُشرك الطالب\n8. تصميم بصري ملائم مع ألوان مريحة\n\n⚠️ أعطني الكود كاملًا جاهزًا للنسخ والاستخدام المباشر.';
+  } else {
+    p='You are an expert in designing alternative assessment tasks for middle school students.\nWrite a complete, ready-to-use HTML/CSS/JavaScript code for an alternative assessment task.\n\n📋 Task Details:\n- Teacher: '+name+'\n- Grade: '+grade+' (Middle School)\n- Subject: '+subj+'\n- Educational Topic: '+topic+'\n- Assessment Type: '+typ+"\n- Bloom's Thinking Levels: "+lvlStr+(notes?'\n- Special Notes: '+notes:'')+'\n\n🎯 The code must include:\n1. A complete, beautiful HTML page suitable for middle school students\n2. School logo at the top of the page using this URL: '+LOGO_URL+'\n3. Clear task description and detailed instructions\n4. A rubric table with clear criteria and scoring\n5. Gradual activities that develop the required thinking skills\n6. A self-reflection section at the end\n7. An interactive creative element to engage the student\n8. Appropriate visual design with comfortable colors\n\n⚠️ Provide the complete code, ready to copy and use directly in the classroom.';
+  }
+  lastPrompt=p;
+  lastData={name,grade,subj,topic,typ,levels:lvlStr,notes};
+  document.getElementById('ptxt').textContent=p;
+  document.getElementById('shareBox').style.display='none';
+  qrDone=false;
+  var rb=document.getElementById('rbox');rb.classList.add('show');
+  setTimeout(()=>rb.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function copyP(){
+  navigator.clipboard.writeText(lastPrompt).then(()=>showToast('تم نسخ البرومبت ✓')).catch(()=>{
+    var ta=document.createElement('textarea');ta.value=lastPrompt;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('تم نسخ البرومبت ✓');
+  });
+}
+
+function buildStudentHTML(d){
+  var lvls=d.levels||'متعددة';
+  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مهمة - '+d.subj+'</title>'
+  +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#fdf0f6,#fef7fb);color:#2a1a2a;direction:rtl;min-height:100vh}'
+  +'.hdr{background:linear-gradient(135deg,#e8638c,#c94f7a,#b8407a);padding:24px 20px;text-align:center;color:white}'
+  +'.logo-hdr{width:85px;height:85px;border-radius:50%;background:white;padding:7px;box-shadow:0 5px 20px rgba(0,0,0,.2);object-fit:contain;display:block;margin:0 auto 12px;border:3px solid rgba(255,255,255,.6)}'
+  +'.logo-hdr-fallback{width:85px;height:85px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:32px}'
+  +'.hdr h1{font-size:22px;font-weight:bold;margin-bottom:5px}.hdr p{font-size:14px;opacity:.9}'
+  +'.wrap{max-width:700px;margin:0 auto;padding:18px 16px}'
+  +'.meta{background:white;border:1px solid #f0d0e0;border-radius:12px;padding:14px 18px;margin:14px 0;font-size:14px;line-height:2.1}.meta span{color:#c94f7a;font-weight:bold}'
+  +'h2{font-size:17px;color:#b8407a;margin:18px 0 9px;border-right:4px solid #e8638c;padding-right:10px}'
+  +'.task-box{background:white;border:1px solid #f0d0e0;border-radius:12px;padding:16px 20px;margin:10px 0;line-height:2.1}'
+  +'.task-box ol,.task-box ul{padding-right:22px;margin-top:6px}.task-box li{margin-bottom:5px;font-size:14px}'
+  +'table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}'
+  +'th{background:#e8638c;color:white;padding:10px;text-align:center}'
+  +'td{border:1px solid #f0d0e0;padding:9px 10px;text-align:center}'
+  +'tr:nth-child(even) td{background:#fdf0f7}'
+  +'.reflect{background:#fff5f9;border:1.5px dashed #e8638c;border-radius:12px;padding:16px;margin:14px 0}'
+  +'.reflect p{font-size:14px;margin:9px 0 3px;font-weight:bold}'
+  +'input[type=text]{width:100%;border:none;border-bottom:1px solid #f0c0d8;background:transparent;padding:6px 0;font-size:13.5px;font-family:Tahoma;display:block;margin-bottom:8px;outline:none}'
+  +'.footer{text-align:center;font-size:12.5px;color:#b06080;margin-top:22px;padding:14px;border-top:1px solid #f0d0e0}'
+  +'.footer img{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-left:8px;background:white;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,.12)}'
+  +'@media(max-width:500px){.hdr h1{font-size:18px}h2{font-size:15px}table{font-size:12px}}</style>'
+  +'</head><body>'
+  +'<div class="hdr">'
+  +'<img class="logo-hdr" src="'+LOGO_URL+'" alt="شعار المدرسة" onerror="this.style.display=\'none\';document.getElementById(\'logo-fallback\').style.display=\'flex\'">'
+  +'<div class="logo-hdr-fallback" id="logo-fallback" style="display:none">🏫</div>'
+  +'<h1>مهمة تقييم بديل — '+d.subj+'</h1>'
+  +'<p>الصف '+d.grade+' | '+d.topic+'</p>'
+  +'</div>'
+  +'<div class="wrap">'
+  +'<div class="meta">'
+  +'<div>📚 <span>المادة:</span> '+d.subj+'</div>'
+  +'<div>🏫 <span>الصف:</span> '+d.grade+'</div>'
+  +'<div>📖 <span>الموضوع:</span> '+d.topic+'</div>'
+  +'<div>🎯 <span>نوع التقييم:</span> '+d.typ+'</div>'
+  +'<div>🧠 <span>مستويات التفكير:</span> '+lvls+'</div>'
+  +'<div>👩‍🏫 <span>المعلم/ة:</span> '+d.name+'</div>'
+  +'</div>'
+  +'<h2>📌 تعليمات المهمة</h2>'
+  +'<div class="task-box"><ol>'
+  +'<li>اقرأ التعليمات بعناية قبل البدء.</li>'
+  +'<li>الموضوع المطلوب: <strong>'+d.topic+'</strong></li>'
+  +'<li>نوع المهمة: <strong>'+d.typ+'</strong></li>'
+  +'<li>مستويات التفكير: <strong>'+lvls+'</strong></li>'
+  +'<li>احرص على تقديم عملك بشكل أنيق ومرتب.</li>'
+  +'<li>أضف مصادرك في النهاية.</li>'
+  +'</ol></div>'
+  +'<h2>✅ مراحل العمل</h2>'
+  +'<div class="task-box"><ul>'
+  +'<li><strong>الاستكشاف:</strong> جمّع معلومات حول الموضوع من مصادر متنوعة.</li>'
+  +'<li><strong>التحليل:</strong> حدّد النقاط الأساسية ورتّبها.</li>'
+  +'<li><strong>الإنتاج:</strong> ابنِ عملك وفق نوع التقييم ('+d.typ+').</li>'
+  +'<li><strong>التقديم:</strong> قدّم عملك وفق توجيهات المعلم/ة.</li>'
+  +'</ul></div>'
+  +'<h2>🗂 معايير التقييم — Rubric</h2>'
+  +'<table><tr><th>المعيار</th><th>ممتاز (4)</th><th>جيد (3)</th><th>مقبول (2)</th><th>يحتاج تطوير (1)</th></tr>'
+  +'<tr><td>المحتوى</td><td>دقيق ومتكامل</td><td>صحيح وكافٍ</td><td>جزئي</td><td>ناقص</td></tr>'
+  +'<tr><td>مستوى التفكير</td><td>'+lvls+' بمهارة</td><td>معظم المستويات</td><td>بعض المستويات</td><td>سطحي</td></tr>'
+  +'<tr><td>التنظيم</td><td>ممتاز وجذاب</td><td>جيد</td><td>مقبول</td><td>غير منظم</td></tr>'
+  +'<tr><td>الإبداع</td><td>مبتكر وأصيل</td><td>إبداع واضح</td><td>بعض الإبداع</td><td>يفتقر للإبداع</td></tr>'
+  +'<tr><td>اللغة</td><td>سليمة وغنية</td><td>جيدة</td><td>أخطاء بسيطة</td><td>أخطاء كثيرة</td></tr>'
+  +'</table>'
+  +'<div style="background:white;border:1px solid #f0d0e0;border-radius:10px;padding:11px 15px;font-size:13.5px;margin:8px 0">'
+  +'<strong>درجة الاجتياز:</strong> 12/20 فأكثر &nbsp;|&nbsp; <strong>الدرجة القصوى:</strong> 20 درجة'
+  +'</div>'
+  +'<h2>🪞 تأمل ذاتي</h2>'
+  +'<div class="reflect">'
+  +'<p>1️⃣ ما الذي تعلمته من هذه المهمة؟</p><input type="text" placeholder="...">'
+  +'<p>2️⃣ ما الذي وجدته صعبًا وكيف تغلبت عليه؟</p><input type="text" placeholder="...">'
+  +'<p>3️⃣ ما الذي تودّ تطويره في المرة القادمة؟</p><input type="text" placeholder="...">'
+  +'</div>'
+  +'<div class="footer">'
+  +'<img src="'+LOGO_URL+'" alt="شعار" onerror="this.style.display=\'none\'">'
+  +'مركزة التقييم — '+d.name+' | '+d.subj+' | الصف '+d.grade
+  +'</div>'
+  +'</div></body></html>';
+}
+
+function dlStudentFile(){
+  if(!lastData.name){alert('يرجى بناء البرومبت أولًا');return;}
+  var html=buildStudentHTML(lastData);
+  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='مهمة_'+lastData.subj+'_'+lastData.grade+'.html';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  showToast('تم التحميل بنجاح ✓');
+}
+
+function showShare(){
+  if(!lastData.name){alert('يرجى بناء البرومبت أولًا');return;}
+  var html=buildStudentHTML(lastData);
+  var encoded=btoa(unescape(encodeURIComponent(html)));
+  var dataUrl='data:text/html;base64,'+encoded;
+  document.getElementById('shareLinkInp').value=dataUrl;
+  var sb=document.getElementById('shareBox');sb.style.display='block';
+  var d=lastData;
+  var msg='📚 مهمة '+d.subj+' — الصف '+d.grade+'\nموضوع: '+d.topic+'\nافتح المهمة: '+dataUrl;
+  document.getElementById('waLink').href='https://wa.me/?text='+encodeURIComponent(msg);
+  document.getElementById('emailLink').href='mailto:?subject=مهمة '+d.subj+' الصف '+d.grade+'&body='+encodeURIComponent(msg);
+  document.getElementById('teleLink').href='https://t.me/share/url?url='+encodeURIComponent(dataUrl)+'&text='+encodeURIComponent('📚 مهمة '+d.subj+' | '+d.topic);
+  if(!qrDone){
+    var holder=document.getElementById('qrHolder');
+    holder.innerHTML='';
+    try{
+      new QRCode(holder,{text:window.location.href,width:130,height:130,colorDark:'#c94f7a',colorLight:'#ffffff'});
+    }catch(e){
+      holder.innerHTML='<div style="padding:16px;font-size:12px;color:#b06080">انسخ الرابط وأرسله مباشرة</div>';
+    }
+    qrDone=true;
+  }
+  setTimeout(()=>sb.scrollIntoView({behavior:'smooth',block:'nearest'}),80);
+}
+
+function copyLink(){
+  var v=document.getElementById('shareLinkInp').value;
+  navigator.clipboard.writeText(v).then(()=>showToast('تم نسخ الرابط ✓')).catch(()=>{
+    var inp=document.getElementById('shareLinkInp');inp.select();document.execCommand('copy');showToast('تم نسخ الرابط ✓');
+  });
+}
+
+function nativShare(){
+  var url=document.getElementById('shareLinkInp').value;
+  var d=lastData;
+  if(navigator.share){navigator.share({title:'مهمة '+d.subj,text:'مهمة '+d.subj+' للصف '+d.grade,url:url});}
+  else copyLink();
+}
+
+function showToast(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  var tw=document.getElementById('tw');tw.classList.add('show');
+  setTimeout(()=>tw.classList.remove('show'),2800);
+}
+</script>
